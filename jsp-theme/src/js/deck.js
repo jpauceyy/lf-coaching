@@ -33,16 +33,19 @@ export function initDeck() {
 
 	const fan = (nudge = 0) => {
 		/* desktop: the fan stays centred; the chosen card opens a wider gap either side. mobile: chosen card centred, others peek out */
-		const w = cards[0].offsetWidth, mob = innerWidth < 700, n = cards.length, step = w * 0.17 * (1 + nudge);
+		const w = cards[0].offsetWidth, mob = innerWidth < 700, n = cards.length;
 		const base = w * 0.5 * (1 + nudge), push = w * 0.24;
 		const xs = cards.map((c, i) => (i - (n - 1) / 2) * base + Math.sign(i - cur) * push);
 		const mid = (Math.min(...xs) + Math.max(...xs)) / 2;
 		cards.forEach((c, i) => {
 			const d = i - cur, on = d === 0, ad = Math.abs(d);
-			const x = mob ? d * step : xs[i] - mid;
-			const rot = on ? 0 : d * (mob ? 4 : 6.5) * (1 + nudge);
-			const y = on ? -6 : 20 + ad * (mob ? 8 : 16);
-			const sc = on ? 1 : (mob ? 0.92 : 0.94) - (ad - 1) * 0.02;
+			/* mobile: strictly one card per slide — neighbours wait fully off-screen and fade out */
+			const x = mob ? d * innerWidth : xs[i] - mid;
+			const rot = mob ? 0 : on ? 0 : d * 6.5 * (1 + nudge);
+			const y = mob ? 0 : on ? -6 : 20 + ad * 16;
+			const sc = mob ? 1 : on ? 1 : 0.94 - (ad - 1) * 0.02;
+			c.style.opacity = mob && !on ? '0' : '';
+			c.style.pointerEvents = mob && !on ? 'none' : '';
 			c.style.transform = `translate(${x.toFixed(1)}px, calc(${y}px + var(--lift, 0px))) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
 			c.style.zIndex = 20 - ad;
 			c.classList.toggle('on', on);

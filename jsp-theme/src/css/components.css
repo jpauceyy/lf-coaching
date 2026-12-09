@@ -84,7 +84,7 @@
 .lf-nav-cta .lf-enh .cl { padding: 0 16px; }
 
 /* Burger + overlay menu (the core Navigation block's responsive container) */
-.lf-nav .wp-block-navigation__responsive-container-open { width: 44px; height: 44px; border: 1px solid var(--lf-line2); justify-content: center; }
+.lf-nav .wp-block-navigation__responsive-container-open { width: 44px; height: 44px; border: 1px solid var(--lf-line2); justify-content: center; align-items: center; padding: 0; }
 .lf-nav .wp-block-navigation__responsive-container-open svg { width: 22px; height: 22px; }
 .lf-nav .lf-brand { position: relative; z-index: 100001; } /* keep the logo visible above the open overlay */
 .lf-nav .wp-block-navigation__responsive-container.is-menu-open { padding: 0 var(--lf-pad) 32px; background: var(--color-ink); color: var(--color-bone); }

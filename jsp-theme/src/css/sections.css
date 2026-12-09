@@ -134,7 +134,7 @@
 .lf-deck-hint { text-align: center; margin: 14px 0 0; font-size: 13.5px; color: var(--color-comp-ink); }
 @media (min-width: 701px) { .lf-deck-ctl { display: none; } }
 @media (max-width: 700px) { .lf-sec-side .lf-lab, .lf-sec-side .lf-chips { display: none; } .lf-pk { box-shadow: 0 24px 50px -28px rgba(10,10,11,.45); } }
-@media (max-width: 700px) { .lf-stage { height: 600px; } .lf-pk { width: min(300px, 78vw); margin-left: calc(min(300px, 78vw) / -2); min-height: 540px; padding: 24px 22px; } .lf-pk h3 { font-size: 52px; } }
+@media (max-width: 700px) { .lf-stage { height: 660px; } .lf-pk { width: min(300px, 78vw); margin-left: calc(min(300px, 78vw) / -2); min-height: 540px; padding: 24px 22px; } .lf-pk h3 { font-size: 52px; } }
 
 /* ═════════════ BENEFITS ═════════════ */
 .lf-ben { background: var(--color-redd); color: #fff4f0; padding-top: clamp(100px, 13vh, 170px); overflow: hidden; position: relative; }

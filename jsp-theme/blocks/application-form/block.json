@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "jsp/application-form",
+	"title": "Application Form",
+	"category": "widgets",
+	"icon": "clipboard",
+	"description": "Three-step coaching application. Recipient, packages, goals and thank-you copy are edited under Applications → Form settings.",
+	"keywords": ["form", "apply", "enquiry", "coaching"],
+	"textdomain": "jsp-theme",
+	"supports": { "html": false, "align": false, "autoRegister": true },
+	"render": "file:./render.php"
+}

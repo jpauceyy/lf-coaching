@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "jsp/bmi-calculator",
+	"title": "BMI Calculator",
+	"category": "widgets",
+	"icon": "calculator",
+	"description": "Quick height and weight BMI baseline for visitors.",
+	"keywords": ["bmi", "calculator", "health"],
+	"textdomain": "jsp-theme",
+	"supports": { "html": false, "align": false, "autoRegister": true },
+	"render": "file:./render.php"
+}

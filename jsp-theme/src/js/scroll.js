@@ -18,6 +18,13 @@ export function initLenis() {
 
 /** Header background, scroll-spy, sticky mobile CTA, reveal-on-scroll. */
 export function initPageChrome() {
+	/* header/footer links are stored as full URLs (so they work from inner pages); on the home page make them in-page anchors */
+	$$('a[href*="#"]').forEach((a) => {
+		try {
+			const u = new URL(a.href, location.href);
+			if (u.origin === location.origin && u.pathname === location.pathname && u.hash.length > 1) a.setAttribute('href', u.hash);
+		} catch (e) { /* malformed href */ }
+	});
 	const nav = $('.lf-nav');
 	const heroWrap = $('.lf-hero-wrap');
 	const applyEl = $('#apply');

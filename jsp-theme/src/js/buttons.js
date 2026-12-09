@@ -21,7 +21,7 @@ const scramble = (el) => {
 
 /** Upgrade every core/button link (except the Outline style) into the label + arrow-square CTA. */
 export function initButtons() {
-	$$('.wp-block-button:not(.is-style-outline) > .wp-block-button__link:not(.lf-enh)').forEach((b) => {
+	$$('.wp-block-buttons:not(.lf-chips) .wp-block-button:not(.is-style-outline) > .wp-block-button__link:not(.lf-enh)').forEach((b) => {
 		const text = b.textContent.replace(/\s+/g, ' ').trim();
 		if (!text) return;
 		if (!b.hasAttribute('aria-label')) b.setAttribute('aria-label', text);

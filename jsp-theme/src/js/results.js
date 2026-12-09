@@ -12,7 +12,7 @@ export function initResults() {
 	ctl.innerHTML = '<span class="lf-lab" aria-live="polite"></span><button class="lf-sq" type="button" data-res="-1" aria-label="Previous testimonial">←</button><button class="lf-sq" type="button" data-res="1" aria-label="Next testimonial">→</button>';
 	top.append(ctl);
 	const rc = $('.lf-lab', ctl), pad = (n) => String(n).padStart(2, '0');
-	const idx = () => Math.round(slides.scrollLeft / slides.clientWidth);
+	const idx = () => Math.round(slides.scrollLeft / (slides.clientWidth || 1));
 	const label = () => { rc.textContent = `${pad(idx() + 1)} / ${pad(sl.length)}`; };
 	const go = (d) => { const n = (idx() + d + sl.length) % sl.length; slides.scrollTo({ left: n * slides.clientWidth, behavior: RM ? 'auto' : 'smooth' }); };
 	$$('[data-res]', ctl).forEach((b) => b.addEventListener('click', () => go(+b.dataset.res)));

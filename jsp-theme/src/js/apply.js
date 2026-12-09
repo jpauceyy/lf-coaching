@@ -59,7 +59,7 @@ export function initApplication() {
 		const btn = form.querySelector('[type=submit]');
 		btn.disabled = true; formErr.textContent = '';
 		const data = Object.fromEntries(new FormData(form).entries());
-		data.t = root.dataset.t;
+		data.t = Math.round(performance.now()); /* time on page: the server rejects instant bot posts */
 		try {
 			const res = await fetch(root.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
 			const json = await res.json().catch(() => ({}));
@@ -73,5 +73,5 @@ export function initApplication() {
 			formErr.textContent = err.message;
 		} finally { btn.disabled = false; }
 	});
-	$('[data-again]', root).addEventListener('click', () => { done.classList.remove('show'); section.classList.remove('sent'); form.hidden = false; head.hidden = false; go(1); });
+	$('[data-again]', root).addEventListener('click', () => { done.classList.remove('show'); section.classList.remove('sent'); form.reset(); form.hidden = false; head.hidden = false; go(1); });
 }

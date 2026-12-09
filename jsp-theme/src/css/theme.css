@@ -15,6 +15,14 @@
 @import "./forms.css";
 @import "tailwindcss/utilities.css";
 
+/* Utilities an editor can type into "Additional CSS class(es)" without needing a rebuild */
+@source inline("{,sm:,md:,lg:}{mt,mb,pt,pb,px,py,gap}-{0,2,4,6,8,12,16,24,32}");
+@source inline("{,sm:,md:,lg:}{hidden,block,flex,grid}");
+@source inline("{,md:}text-{left,center,right}");
+@source inline("text-{red,redd,bone,mute,soft,ink}");
+@source inline("bg-{ink,coal,graph,bone,red,redd}");
+@source inline("max-w-{prose,xl,2xl,4xl,6xl}");
+
 /* Tell Tailwind where class names live so utilities used in patterns/templates are generated */
 @source "../../patterns";
 @source "../../parts";

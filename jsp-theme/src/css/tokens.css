@@ -1,0 +1,28 @@
+/* Design tokens. `static` so every variable is emitted, not only the ones a utility uses. */
+@theme static {
+	--color-ink: #0a0a0b;
+	--color-coal: #111113;
+	--color-graph: #19191c;
+	--color-bone: #eceae4;
+	--color-mute: #a9a9ae;
+	--color-soft: #8e8e94;
+	--color-red: #e3261c;
+	--color-redd: #c91e16;
+	--color-comp: #eceae4;
+	--color-comp-ink: #45454a;
+
+	--font-head: "Anton", "Archivo Narrow", Impact, sans-serif;
+	--font-disp: "Archivo", system-ui, sans-serif;
+	--font-body: "Inter Tight", system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+	--ease-lf: cubic-bezier(0.16, 0.84, 0.24, 1);
+}
+
+:root {
+	--lf-line: rgba(236, 234, 228, 0.11);
+	--lf-line2: rgba(236, 234, 228, 0.24);
+	--lf-pad: clamp(16px, 1.8vw, 32px);
+	--lf-ease: cubic-bezier(0.16, 0.84, 0.24, 1);
+	color-scheme: dark;
+}

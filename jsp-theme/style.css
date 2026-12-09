@@ -1,0 +1,16 @@
+/*
+Theme Name: JSP Theme
+Theme URI: https://jpsauce.co.uk
+Author: JPStudio
+Author URI: https://jpsauce.co.uk
+Description: Custom block theme for LF Coaching. Dark, cinematic, performance-led design built with Tailwind CSS v4. Every section is made from core Gutenberg blocks, so all copy, images, links and the package cards can be edited without code.
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 6.9
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: jsp-theme
+Tags: block-theme, full-site-editing, custom-colors, custom-logo, editor-style, wide-blocks, dark
+*/
+/* All styles are compiled from src/css/theme.css into assets/css/theme.css */

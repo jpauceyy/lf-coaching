@@ -1,0 +1,26 @@
+{
+  "name": "jsp-theme",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JSP Theme — LF Coaching block theme (Tailwind CSS v4 + esbuild)",
+  "scripts": {
+    "build:css": "tailwindcss -i src/css/theme.css -o assets/css/theme.css --minify && tailwindcss -i src/css/editor.css -o assets/css/editor.css --minify",
+    "build:js": "esbuild src/js/main.js --bundle --minify --target=es2019 --format=iife --outfile=assets/js/theme.js",
+    "build": "npm run build:css && npm run build:js",
+    "watch:css": "tailwindcss -i src/css/theme.css -o assets/css/theme.css --watch",
+    "watch:js": "esbuild src/js/main.js --bundle --sourcemap --target=es2019 --format=iife --outfile=assets/js/theme.js --watch",
+    "dev": "npm run watch:css & npm run watch:js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/inter-tight": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@tailwindcss/cli": "^4.0.0",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.0.0"
+  },
+  "dependencies": {
+    "lenis": "^1.3.0"
+  }
+}

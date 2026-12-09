@@ -1,0 +1,25 @@
+/* Editor-only: un-pin scroll-driven sections so every block is visible and selectable. */
+.editor-styles-wrapper { background: var(--color-ink); color: var(--color-bone); font: 16px/1.6 var(--font-body); }
+.editor-styles-wrapper body::after, body::after { display: none; }
+.lf-hero-wrap, .lf-lift { height: auto !important; }
+.lf-hero { position: relative; min-height: 70vh; height: auto; }
+.lf-lift-pin { position: relative; height: auto; min-height: 50vh; padding: 48px var(--lf-pad); }
+.lf-lift-txt { position: static; max-width: none; }
+.lf-lift-txt .ch { transform: none; opacity: 1; }
+.lf-hero-img { position: relative; inset: 0; height: 320px; z-index: 0; }
+.lf-hero-aside, .lf-h1 .ln > span { opacity: 1 !important; transform: none !important; visibility: visible !important; }
+.lf-stage { height: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.lf-pk { position: relative; left: auto; top: auto; margin: 0; width: auto; }
+.lf-pl { position: relative; top: auto; margin-bottom: 20px; }
+.lf-pl-in { grid-template-columns: 1fr; }
+.lf-slides { display: grid; gap: 40px; overflow: visible; }
+.lf-slide { flex: none; }
+.lf-ben-scene { height: auto; min-height: 60px; }
+.lf-mr { font: 400 clamp(32px, 5vw, 64px)/1.1 var(--font-head); }
+.lf-sr { position: static; width: auto; height: auto; clip: auto; white-space: normal; opacity: 0.55; outline: 1px dashed var(--lf-line2); padding: 4px 8px; }
+.lf-rv { opacity: 1 !important; transform: none !important; }
+.lf-mcta { position: static; display: flex; transform: none; }
+.lf-nav { position: relative; }
+.lf-nav-cta { display: block; }
+.lf-marq-list { animation: none; }
+.editor-styles-wrapper .wp-block-group { margin-block: 0; }

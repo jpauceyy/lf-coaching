@@ -1,0 +1,17 @@
+/*
+ * JSP Theme — block editor stylesheet.
+ * Same tokens + components as the front end (no preflight, which would restyle the editor),
+ * then editor-only overrides so pinned/scroll-driven sections stay readable and editable.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./sections.css";
+@import "./forms.css";
+@import "./editor-overrides.css";
+@import "tailwindcss/utilities.css";
+@source "../../patterns";
+@source "../../parts";
+@source "../../templates";
+@source "../../inc";

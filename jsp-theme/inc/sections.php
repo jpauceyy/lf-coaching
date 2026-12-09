@@ -97,7 +97,7 @@ function jsp_section_packages(): string {
 
 	$inner = $head
 		. jsp_group( $cards, array( 'class' => 'lf-stage' ) )
-		. jsp_p( 'Click any card to bring it forward and compare packages.', 'lf-deck-hint' );
+		. jsp_p( 'Click, tap or swipe to bring a package forward and compare all four.', 'lf-deck-hint' );
 	return jsp_group( $inner, array( 'tag' => 'section', 'anchor' => 'coaching', 'align' => 'full', 'class' => 'lf-coach is-style-light lf-section' ) );
 }
 
@@ -232,10 +232,15 @@ function jsp_section_header(): string {
 		array( 'Method', '#method' ),
 		array( 'Results', '#results' ),
 		array( 'About', '#about' ),
+		array( 'Apply for coaching', '#apply', 'lf-nav-apply' ), // shown only inside the mobile menu
 	);
 	$nav = '';
 	foreach ( $links as $l ) {
-		$nav .= '<!-- wp:navigation-link' . jsp_attrs( array( 'label' => $l[0], 'type' => '', 'url' => jsp_home( $l[1] ), 'kind' => 'custom', 'isTopLevelLink' => true ) ) . " /-->\n";
+		$a = array( 'label' => $l[0], 'type' => '', 'url' => jsp_home( $l[1] ), 'kind' => 'custom', 'isTopLevelLink' => true );
+		if ( ! empty( $l[2] ) ) {
+			$a['className'] = $l[2];
+		}
+		$nav .= '<!-- wp:navigation-link' . jsp_attrs( $a ) . " /-->\n";
 	}
 	$nav_block = '<!-- wp:navigation' . jsp_attrs(
 		array(
@@ -250,7 +255,7 @@ function jsp_section_header(): string {
 	return jsp_group( jsp_group( $brand . $nav_block . $cta, array( 'class' => 'lf-nav-in' ) ), array( 'class' => 'lf-nav' ) );
 }
 
-/** Footer + sticky mobile CTA bar. */
+/** Footer. */
 function jsp_section_footer(): string {
 	$link_list = static function ( array $links ): string {
 		$items = array();
@@ -273,12 +278,7 @@ function jsp_section_footer(): string {
 		array( 'class' => 'lf-fb' )
 	);
 	$footer = jsp_group( jsp_group( $cols, array( 'class' => 'lf-ft' ) ) . $bottom, array( 'class' => 'lf-footer' ) );
-	$mcta   = jsp_group(
-		jsp_group( jsp_p( 'Coaching from', 'lf-lab' ) . jsp_p( '£49 / month', 'lf-mcta-price' ) )
-		. jsp_buttons( array( array( 'text' => 'Apply now', 'url' => jsp_home( '#apply' ) ) ) ),
-		array( 'class' => 'lf-mcta' )
-	);
-	return $footer . $mcta;
+	return $footer;
 }
 
 /** The whole home page, in order. */

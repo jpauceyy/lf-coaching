@@ -20,7 +20,7 @@ export const EX = {
 	curl: { dur: 1.9, ink: '#0A0A0B', a: { hip: [0, 0.55], to: -2, nk: 0, foot: [0.02, 0.035], ua: 164, fa: 168 }, b: { hip: [0, 0.55], to: -6, nk: 0, foot: [0.02, 0.035], ua: 160, fa: 14 }, db: true },
 	pushup: { dur: 2, ink: '#0A0A0B', a: { hip: [-0.03, 0.26], to: 64, nk: 18, foot: [-0.5, 0.035], hand: [0.27, 0.035] }, b: { hip: [0, 0.15], to: 79, nk: 6, foot: [-0.5, 0.035], hand: [0.27, 0.035] } },
 	run: { dur: 0.9, ink: '#E3261C', fn: true },
-	pullup: { dur: 2.4, ink: '#0A0A0B', a: { hip: [-0.02, 0.38], to: -4, nk: 0, foot: [-0.1, -0.055], hand: [0.03, 1] }, b: { hip: [-0.02, 0.58], to: -7, nk: -6, foot: [-0.1, 0.145], hand: [0.03, 1] }, rig: true },
+	pullup: { dur: 2.4, ink: '#0A0A0B', a: { hip: [-0.03, 0.35], to: -3, nk: 0, foot: [-0.17, 0.03], hand: [0.03, 1] }, b: { hip: [-0.02, 0.58], to: -7, nk: -6, foot: [-0.17, 0.23], hand: [0.03, 1] }, rig: true },
 	rope: { dur: 0.62, ink: '#0A0A0B', fn: 'rope' },
 };
 
@@ -52,7 +52,7 @@ export const draw = (svg, ex, ph) => {
 		const knee = ik(q.foot, hip, L.sh, L.th, 1); legs.push([q.foot, knee, hip, 0]);
 		let hand;
 		if (ex.bar) { hand = A(sh, V(q.to - 105, 0.09)); const el = ik(sh, hand, L.ua, L.fa, -1); arms.push([sh, el, hand, 0]); extra = `<circle cx="X${hand[0]}" cy="Y${hand[1]}" r=".15" fill="${ex.ink}"/><circle cx="X${hand[0]}" cy="Y${hand[1]}" r=".035" fill="BG"/>`; }
-		else if (q.hand) { hand = q.hand; const el = ik(sh, hand, L.ua, L.fa, ex === EX.pushup ? 1 : -1); arms.push([sh, el, hand, 0]); }
+		else if (q.hand) { hand = q.hand; const el = ik(sh, hand, L.ua, L.fa, ex === EX.pushup || ex.rig ? 1 : -1); arms.push([sh, el, hand, 0]); }
 		else { const el = A(sh, V(q.ua, L.ua)); hand = A(el, V(q.fa, L.fa)); arms.push([sh, el, hand, 0]); }
 		if (ex.plate) extra = `<circle cx="X${hand[0]}" cy="Y${hand[1]}" r=".13" fill="${ex.ink}"/><circle cx="X${hand[0]}" cy="Y${hand[1]}" r=".03" fill="#0A0A0B"/>`;
 		if (ex.rig) extra = `<rect x="X-.48" y="Y1.02" width=".96" height=".04" fill="${ex.ink}"/><rect x="X-.5" y="Y1.04" width=".035" height="1.12" fill="${ex.ink}" opacity=".5"/><rect x="X.465" y="Y1.04" width=".035" height="1.12" fill="${ex.ink}" opacity=".5"/>`;

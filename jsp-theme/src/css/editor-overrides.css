@@ -16,9 +16,8 @@
 .lf-slide { flex: none; }
 .lf-ben-scene { height: auto; min-height: 60px; }
 .lf-mr { font: 400 clamp(32px, 5vw, 64px)/1.1 var(--font-head); }
-.lf-sr { position: static; width: auto; height: auto; clip: auto; white-space: normal; opacity: 0.55; outline: 1px dashed var(--lf-line2); padding: 4px 8px; }
+.wp-block-heading.lf-sr { position: static; width: auto; height: auto; clip: auto; white-space: normal; opacity: 0.55; outline: 1px dashed var(--lf-line2); padding: 4px 8px; }
 .lf-rv { opacity: 1 !important; transform: none !important; }
-.lf-mcta { position: static; display: flex; transform: none; }
 .lf-nav { position: relative; }
 .lf-nav-cta { display: block; }
 .lf-marq-list { animation: none; }

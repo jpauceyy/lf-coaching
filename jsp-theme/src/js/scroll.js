@@ -16,7 +16,7 @@ export function initLenis() {
 	}).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 }
 
-/** Header background, scroll-spy, sticky mobile CTA, reveal-on-scroll. */
+/** Header background, scroll-spy, reveal-on-scroll. */
 export function initPageChrome() {
 	/* header/footer links are stored as full URLs (so they work from inner pages); on the home page make them in-page anchors */
 	$$('a[href*="#"]').forEach((a) => {
@@ -26,11 +26,7 @@ export function initPageChrome() {
 		} catch (e) { /* malformed href */ }
 	});
 	const nav = $('.lf-nav');
-	const heroWrap = $('.lf-hero-wrap');
 	const applyEl = $('#apply');
-	const footEl = $('.lf-footer') || $('footer');
-	const mcta = $('.lf-mcta');
-	if (mcta && !applyEl) mcta.remove();
 
 	/* scroll-spy: any header link that points at an on-page section id */
 	const spy = $$('.lf-links a[href*="#"]').map((a) => {
@@ -47,11 +43,6 @@ export function initPageChrome() {
 		spy.forEach(([id, el]) => { if (el.getBoundingClientRect().top < vh * 0.4) act = id; });
 		if (applyEl && applyEl.getBoundingClientRect().top < vh * 0.4) act = null;
 		spy.forEach(([id, , a]) => a.classList.toggle('on', id === act));
-		if (mcta && applyEl) {
-			const ar = applyEl.getBoundingClientRect();
-			const past = heroWrap ? y > heroWrap.offsetHeight - vh * 0.6 : y > vh * 0.6;
-			mcta.classList.toggle('show', past && !(ar.top < vh && ar.bottom > 0) && (!footEl || footEl.getBoundingClientRect().top > vh));
-		}
 	};
 	onScroll(update); addEventListener('resize', update); update();
 

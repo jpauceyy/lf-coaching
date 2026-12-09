@@ -2,7 +2,7 @@
 /**
  * Title: Site footer
  * Slug: jsp-theme/site-footer
- * Description: Footer columns plus the sticky mobile CTA.
+ * Description: Footer columns, links and credit.
  * Categories: jsp-theme
  * Keywords: lf coaching site-footer
  * Viewport Width: 1440

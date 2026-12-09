@@ -33,6 +33,8 @@ export function initLift() {
 	pin.prepend(svg);
 	const ground = mk('line', { stroke: 'rgba(10,10,11,.16)', 'stroke-width': 1 }, svg);
 	const fig = mk('g', { class: 'lf-lift-fig' }, svg);
+	const back = mk('g', { opacity: '.42' }, fig);
+	const footB = mk('polyline', {}, back), legB = mk('polyline', {}, back), armB = mk('polyline', {}, back);
 	const foot = mk('polyline', {}, fig), leg = mk('polyline', {}, fig), torso = mk('polyline', {}, fig), arm = mk('polyline', {}, fig);
 	const head = mk('circle', { fill: '#111113' }, svg);
 	const pg = mk('g', {}, svg);
@@ -46,47 +48,67 @@ export function initLift() {
 	$$('.lf-split', sec).forEach(splitLetters);
 	new IntersectionObserver((es) => es.forEach((e) => sec.classList.toggle('on', e.isIntersecting)), { threshold: 0.25 }).observe(pin);
 
-	/* poses: absolute segment angles in degrees from vertical (+ = leaning toward the right / forward) */
-	const L = { shin: 0.26, thigh: 0.26, torso: 0.31, ua: 0.17, fa: 0.17 };
-	const P = {
-		setup: { shin: 22, thigh: -72, torso: 56, ua: 180, fa: 180, neck: 30 },
-		pull: { shin: 2, thigh: -2, torso: -6, ua: 184, fa: 182, neck: 0 },
-		rack: { shin: 14, thigh: -28, torso: 4, ua: 148, fa: -12, neck: -8 },
-		dip: { shin: 20, thigh: -40, torso: 2, ua: 146, fa: -10, neck: -8 },
-		lockout: { shin: 0, thigh: 0, torso: 0, ua: -15, fa: -6, neck: 26 },
-	};
-	const keys = [[0, 'setup', 'Setup'], [0.1, 'setup', 'Setup'], [0.3, 'pull', 'Pull'], [0.42, 'rack', 'Clean'], [0.5, 'dip', 'Dip'], [0.6, 'lockout', 'Drive'], [0.7, 'lockout', 'Lockout']];
-	const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+	/* Realistic clean & jerk. Each key pose places the bar, hips, torso angle and both ankles;
+	   knees and elbows are solved by two-bone IK, so the bar runs in a straight line over midfoot
+	   and joints bend the way real ones do. Far-side limbs are drawn lighter behind. */
+	const L = { shin: 0.26, thigh: 0.26, torso: 0.31, ua: 0.18, fa: 0.19 };
+	const K = [
+		/* p,   label,          bar,          hip,           torso, neck, ankle F,      ankle B,      elbow */
+		[0, 'Setup', [0.07, 0.15], [-0.15, 0.37], 62, 24, [0, 0.035], [-0.02, 0.035], -1],
+		[0.06, 'Setup', [0.07, 0.15], [-0.15, 0.37], 62, 24, [0, 0.035], [-0.02, 0.035], -1],
+		[0.15, 'First pull', [0.065, 0.3], [-0.17, 0.5], 58, 20, [0, 0.035], [-0.02, 0.035], -1],
+		[0.21, 'Second pull', [0.065, 0.45], [-0.09, 0.55], 30, 10, [0, 0.035], [-0.02, 0.035], -1],
+		[0.25, 'Extension', [0.06, 0.56], [0.01, 0.61], -12, -4, [0, 0.085], [-0.02, 0.085], -1],
+		[0.29, 'Pull under', [0.08, 0.9], [-0.09, 0.43], 9, 0, [0.03, 0.035], [-0.05, 0.035], -1],
+		[0.33, 'Catch', [0.075, 0.63], [-0.14, 0.29], 22, -6, [0.04, 0.035], [-0.06, 0.035], 1],
+		[0.43, 'Recover', [0.07, 0.91], [-0.02, 0.56], 2, -6, [0.03, 0.035], [-0.05, 0.035], 1],
+		[0.48, 'Dip', [0.065, 0.82], [-0.04, 0.47], 3, -6, [0.03, 0.035], [-0.05, 0.035], 1],
+		[0.52, 'Drive', [0.05, 1.02], [-0.01, 0.6], 0, 0, [0.03, 0.08], [-0.05, 0.08], 1],
+		[0.57, 'Split', [0, 1.12], [-0.03, 0.44], 0, 18, [0.22, 0.035], [-0.3, 0.075], 1],
+		[0.63, 'Recover', [0, 1.18], [-0.02, 0.53], 0, 20, [0.1, 0.035], [-0.13, 0.06], 1],
+		[0.68, 'Lockout', [-0.01, 1.235], [-0.02, 0.575], 0, 22, [0.02, 0.035], [-0.02, 0.035], 1],
+	];
+	const smooth = (t) => t * t * (3 - 2 * t);
 	const lerp = (a, b, t) => a + (b - a) * t;
+	const mix2 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
 	const pose = (p) => {
-		for (let i = keys.length - 1; i >= 0; i--) if (p >= keys[i][0]) {
-			const [t0, k0, label] = keys[i], nx = keys[i + 1];
-			if (!nx) return [P[k0], label];
-			const t = ease((p - t0) / (nx[0] - t0)), a = P[k0], b = P[nx[1]], o = {};
-			for (const j in a) o[j] = lerp(a[j], b[j], t);
-			return [o, t > 0.5 ? nx[2] : label];
-		}
-		return [P.setup, 'Setup'];
+		let i = K.length - 1; while (i > 0 && p < K[i][0]) i--;
+		const a = K[i], b = K[Math.min(i + 1, K.length - 1)], span = b[0] - a[0], t = span > 0 ? smooth(Math.min(1, (p - a[0]) / span)) : 0;
+		return { label: t > 0.5 ? b[1] : a[1], bar: mix2(a[2], b[2], t), hip: mix2(a[3], b[3], t), torso: lerp(a[4], b[4], t), neck: lerp(a[5], b[5], t), aF: mix2(a[6], b[6], t), aB: mix2(a[7], b[7], t), eb: t > 0.5 ? b[8] : a[8] };
 	};
 	const vec = (deg, len) => { const r = deg * Math.PI / 180; return [Math.sin(r) * len, Math.cos(r) * len]; };
+	const ik = (root, tgt, a, b, bend) => {
+		const dx = tgt[0] - root[0], dy = tgt[1] - root[1], d = Math.min(Math.hypot(dx, dy), a + b - 1e-4);
+		const base = Math.atan2(dx, dy), off = Math.acos(Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d))));
+		const ang = base + bend * off;
+		return [root[0] + Math.sin(ang) * a, root[1] + Math.cos(ang) * a];
+	};
+	const reach = (root, tgt, len) => { const dx = tgt[0] - root[0], dy = tgt[1] - root[1], d = Math.hypot(dx, dy); return d <= len ? tgt : [root[0] + dx / d * len, root[1] + dy / d * len]; };
 	let W = 0, H = 0, U = 0, OX = 0, GY = 0;
 	const layout = () => {
 		W = pin.clientWidth; H = pin.clientHeight;
 		const mob = W < 700;
-		U = Math.min(H * (mob ? 0.44 : 0.56), W * (mob ? 0.9 : 0.5)); OX = W * (mob ? 0.52 : 0.66); GY = H * (mob ? 0.88 : 0.93);
+		U = Math.min(H * (mob ? 0.42 : 0.56), W * (mob ? 0.9 : 0.5)); OX = W * (mob ? 0.52 : 0.66); GY = H * (mob ? 0.95 : 0.93);
 		svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
 		ground.setAttribute('x1', 0); ground.setAttribute('x2', W); ground.setAttribute('y1', GY); ground.setAttribute('y2', GY);
 	};
 	const pt = ([x, y]) => `${(OX + x * U).toFixed(1)},${(GY - y * U).toFixed(1)}`;
+	const footPts = (a) => [pt([a[0] - 0.035, a[1] - 0.015]), pt([a[0] + 0.12, 0.02])].join(' ');
 	const draw = (p) => {
-		const [a, label] = pose(Math.min(p, 0.7));
-		const add = (o, v) => [o[0] + v[0], o[1] + v[1]];
-		const ankle = [0, 0.035], knee = add(ankle, vec(a.shin, L.shin)), hip = add(knee, vec(a.thigh, L.thigh)), sh = add(hip, vec(a.torso, L.torso));
-		const elbow = add(sh, vec(a.ua, L.ua)), hand = add(elbow, vec(a.fa, L.fa)), hd = add(sh, vec(a.torso * 0.6 + a.neck, 0.13));
-		foot.setAttribute('points', [pt([-0.035, 0.02]), pt([0.12, 0.02])].join(' ')); foot.setAttribute('stroke-width', (0.06 * U).toFixed(1));
-		leg.setAttribute('points', [pt(ankle), pt(knee), pt(hip)].join(' ')); leg.setAttribute('stroke-width', (0.115 * U).toFixed(1));
-		torso.setAttribute('points', [pt(hip), pt(sh)].join(' ')); torso.setAttribute('stroke-width', (0.165 * U).toFixed(1));
-		arm.setAttribute('points', [pt(sh), pt(elbow), pt(hand)].join(' ')); arm.setAttribute('stroke-width', (0.085 * U).toFixed(1));
+		const q = pose(Math.min(p, 0.7)), label = q.label;
+		const hip = q.hip, tv = vec(q.torso, L.torso), sh = [hip[0] + tv[0], hip[1] + tv[1]];
+		const hdv = vec(q.torso * 0.6 + q.neck, 0.13), hd = [sh[0] + hdv[0], sh[1] + hdv[1]];
+		const hand = reach(sh, q.bar, L.ua + L.fa - 1e-4), elbow = ik(sh, hand, L.ua, L.fa, q.eb);
+		const handB = [hand[0] - 0.012, hand[1]], elbowB = ik(sh, handB, L.ua, L.fa, q.eb);
+		const kneeF = ik(q.aF, hip, L.shin, L.thigh, 1), kneeB = ik(q.aB, hip, L.shin, L.thigh, 1);
+		const sw = (k) => (k * U).toFixed(1);
+		footB.setAttribute('points', footPts(q.aB)); footB.setAttribute('stroke-width', sw(0.06));
+		legB.setAttribute('points', [pt(q.aB), pt(kneeB), pt(hip)].join(' ')); legB.setAttribute('stroke-width', sw(0.112));
+		armB.setAttribute('points', [pt(sh), pt(elbowB), pt(handB)].join(' ')); armB.setAttribute('stroke-width', sw(0.08));
+		foot.setAttribute('points', footPts(q.aF)); foot.setAttribute('stroke-width', sw(0.06));
+		leg.setAttribute('points', [pt(q.aF), pt(kneeF), pt(hip)].join(' ')); leg.setAttribute('stroke-width', sw(0.115));
+		torso.setAttribute('points', [pt(hip), pt(sh)].join(' ')); torso.setAttribute('stroke-width', sw(0.165));
+		arm.setAttribute('points', [pt(sh), pt(elbow), pt(hand)].join(' ')); arm.setAttribute('stroke-width', sw(0.085));
 		const [hx, hy] = pt(hd).split(',').map(Number);
 		head.setAttribute('cx', hx); head.setAttribute('cy', hy); head.setAttribute('r', (0.078 * U).toFixed(1));
 		const [cx, cy] = pt(hand).split(',').map(Number), r0 = 0.145 * U;

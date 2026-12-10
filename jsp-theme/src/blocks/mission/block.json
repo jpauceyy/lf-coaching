@@ -1,0 +1,63 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "jsp/mission",
+	"title": "Mission (My mission: I help busy peop…)",
+	"category": "jsp-theme",
+	"icon": "layout",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": false
+	},
+	"attributes": {
+		"f1": {
+			"type": "string",
+			"default": "My mission: I help busy people lose fat, build muscle and create sustainable habits through personalised online coaching."
+		},
+		"r1": {
+			"type": "array",
+			"default": [
+				{
+					"k1": "<sup>My</sup> Mission?"
+				},
+				{
+					"k1": "<sub>I help</sub> Busy people"
+				},
+				{
+					"k1": "{squat:red} Lose fat,"
+				},
+				{
+					"k1": "Build muscle {swing:bone}"
+				},
+				{
+					"k1": "<sub>and</sub> Create"
+				},
+				{
+					"k1": "Sustain- {run:graph}"
+				},
+				{
+					"k1": "able habits"
+				},
+				{
+					"k1": "<sub>through</sub> Person-"
+				},
+				{
+					"k1": "{curl:red} alised"
+				},
+				{
+					"k1": "Online coach-"
+				},
+				{
+					"k1": "<em>ing.</em> {pushup:bone}"
+				}
+			]
+		},
+		"f2": {
+			"type": "string",
+			"default": "Built on science, hard work and consistency. Not fad diets. Not gimmicks."
+		}
+	},
+	"render": "file:./render.php",
+	"editorScript": "file:./index.js"
+}

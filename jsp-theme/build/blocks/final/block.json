@@ -1,0 +1,64 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "jsp/final",
+  "title": "Final (Ready totransform?)",
+  "category": "jsp-theme",
+  "icon": "layout",
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "customClassName": false
+  },
+  "attributes": {
+    "f1": {
+      "type": "string",
+      "default": "Ready to<br><em>transform?</em>"
+    },
+    "f2": {
+      "type": "string",
+      "default": "Applications are reviewed personally. Tell me where you are and where you want to be."
+    },
+    "f3": {
+      "type": "string",
+      "default": "Apply for coaching"
+    },
+    "f4": {
+      "type": "string",
+      "default": "#apply"
+    },
+    "f5": {
+      "type": "string",
+      "default": "View packages"
+    },
+    "f6": {
+      "type": "string",
+      "default": "#coaching"
+    },
+    "r1": {
+      "type": "array",
+      "default": [
+        {
+          "k1": "Weight loss"
+        },
+        {
+          "k1": "Muscle gain"
+        },
+        {
+          "k1": "Strength"
+        },
+        {
+          "k1": "Performance"
+        },
+        {
+          "k1": "Nutrition"
+        },
+        {
+          "k1": "Accountability"
+        }
+      ]
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./index.js"
+}

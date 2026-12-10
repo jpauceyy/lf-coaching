@@ -9,4 +9,4 @@
 
  */
 ?>
-<?php echo jsp_section_apply(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo jsp_block( 'apply' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>

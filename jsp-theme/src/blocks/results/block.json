@@ -1,0 +1,85 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "jsp/results",
+	"title": "Results (Realresults)",
+	"category": "jsp-theme",
+	"icon": "layout",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": false
+	},
+	"attributes": {
+		"f1": {
+			"type": "string",
+			"default": "Real<br>results"
+		},
+		"f2": {
+			"type": "string",
+			"default": "Fat loss"
+		},
+		"f3": {
+			"type": "string",
+			"default": "14<sub>kg</sub>"
+		},
+		"f4": {
+			"type": "string",
+			"default": "Lost in 4 months"
+		},
+		"f5": {
+			"type": "string",
+			"default": "“I lost 14kg in 4 months and gained confidence I never knew I had. The accountability was exactly what I needed.”"
+		},
+		"f6": {
+			"type": "string",
+			"default": "Sarah M."
+		},
+		"f7": {
+			"type": "string",
+			"default": "Recomposition"
+		},
+		"f8": {
+			"type": "string",
+			"default": "+5<sub>kg</sub>"
+		},
+		"f9": {
+			"type": "string",
+			"default": "Lean muscle, while dropping fat"
+		},
+		"f10": {
+			"type": "string",
+			"default": "“Added 5kg of lean muscle while dropping body fat. The programming is elite and the check-ins keep you on track.”"
+		},
+		"f11": {
+			"type": "string",
+			"default": "James T."
+		},
+		"f12": {
+			"type": "string",
+			"default": "Lifestyle"
+		},
+		"f13": {
+			"type": "string",
+			"default": "Time<br>found"
+		},
+		"f14": {
+			"type": "string",
+			"default": "Training around a busy schedule"
+		},
+		"f15": {
+			"type": "string",
+			"default": "“As a busy mom, I thought I didn't have time. This coaching showed me how to fit fitness into my crazy schedule.”"
+		},
+		"f16": {
+			"type": "string",
+			"default": "Emma R."
+		},
+		"f17": {
+			"type": "string",
+			"default": "Testimonials as published on lukefenners.com"
+		}
+	},
+	"render": "file:./render.php",
+	"editorScript": "file:./index.js"
+}

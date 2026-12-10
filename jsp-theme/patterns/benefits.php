@@ -9,4 +9,4 @@
 
  */
 ?>
-<?php echo jsp_section_benefits(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo jsp_block( 'benefits' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>

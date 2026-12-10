@@ -1,0 +1,33 @@
+/* LF Coaching — login + wp-admin skin. Tokens mirror src/css/tokens.css. */
+:root{--lf-ink:#0a0a0b;--lf-coal:#111113;--lf-graph:#19191c;--lf-bone:#eceae4;--lf-mute:#a9a9ae;--lf-red:#e3261c;--lf-redd:#c91e16;--lf-line:rgba(236,234,228,.11);--lf-line2:rgba(236,234,228,.24)}
+
+/* ---------- Login ---------- */
+body.login{background:var(--lf-ink);color:var(--lf-bone);font-family:"Inter Tight",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh}
+body.login #login{width:min(380px,92vw);padding:0}
+.login h1 a{background:var(--lf-red);width:44px;height:58px;margin:0 auto 28px;display:block;text-indent:-9999px;overflow:hidden;box-shadow:none}
+.login form{background:var(--lf-coal);border:1px solid var(--lf-line);border-radius:0;box-shadow:none;padding:28px}
+.login label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lf-mute)}
+.login form .input,.login input[type=text],.login input[type=password]{background:var(--lf-ink);border:1px solid var(--lf-line2);border-radius:0;color:var(--lf-bone);box-shadow:none;font-size:16px;padding:10px 12px}
+.login form .input:focus{border-color:var(--lf-red);box-shadow:0 0 0 1px var(--lf-red)}
+.login .button-primary{background:var(--lf-red);border:0;border-radius:0;color:#fff;font-family:Anton,Impact,sans-serif;font-size:16px;letter-spacing:.08em;text-transform:uppercase;text-shadow:none;box-shadow:none;min-height:42px;padding:0 22px;transition:background .2s}
+.login .button-primary:hover,.login .button-primary:focus{background:var(--lf-redd);color:#fff}
+.login .button.wp-hide-pw{color:var(--lf-mute)}
+.login #nav a,.login #backtoblog a,.login .privacy-policy-page-link a{color:var(--lf-mute)}
+.login #nav a:hover,.login #backtoblog a:hover{color:var(--lf-red)}
+.login .message,.login .notice,.login .success{background:var(--lf-graph);border:0;border-left:3px solid var(--lf-red);color:var(--lf-bone);box-shadow:none}
+.login #login_error{background:var(--lf-graph);border-left:3px solid var(--lf-red);color:var(--lf-bone)}
+.login .language-switcher{display:none}
+
+/* ---------- Left admin menu only ---------- */
+#adminmenu,#adminmenuback,#adminmenuwrap{background:var(--lf-coal)}
+#adminmenu a{color:var(--lf-mute)}
+#adminmenu li.menu-top:hover,#adminmenu li.opensub>a.menu-top,#adminmenu li>a.menu-top:focus{background:var(--lf-graph);color:var(--lf-bone)}
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,#adminmenu li.current a.menu-top,.folded #adminmenu li.current.menu-top{background:var(--lf-red);color:#fff}
+#adminmenu .wp-submenu{background:var(--lf-graph)}
+#adminmenu .wp-submenu a{color:var(--lf-mute)}
+#adminmenu .wp-submenu a:hover,#adminmenu .wp-submenu li.current a{color:var(--lf-bone)}
+#adminmenu div.wp-menu-image:before,#adminmenu li:hover div.wp-menu-image:before{color:inherit}
+#adminmenu .awaiting-mod,#adminmenu .update-plugins{background:var(--lf-red)}
+#adminmenu li.wp-menu-separator{display:none}
+#collapse-button{color:var(--lf-mute)}
+

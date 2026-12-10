@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "jsp/hero",
+  "title": "Hero (Built foryour nextlevel.)",
+  "category": "jsp-theme",
+  "icon": "layout",
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "customClassName": false
+  },
+  "attributes": {
+    "f1": {
+      "type": "object",
+      "default": {
+        "id": 0,
+        "url": "THEME:/assets/video/hero.mp4"
+      }
+    },
+    "f2": {
+      "type": "object",
+      "default": {
+        "id": 0,
+        "url": "THEME:/assets/img/hero-poster.webp"
+      }
+    },
+    "f3": {
+      "type": "string",
+      "default": "Built for<br>your <em>next</em><br>level."
+    },
+    "f4": {
+      "type": "string",
+      "default": "LF Coaching is personalised online coaching for weight loss, muscle gain and peak performance, <strong>built around your life, with no excuses and just results.</strong>"
+    },
+    "f5": {
+      "type": "string",
+      "default": "Apply for coaching"
+    },
+    "f6": {
+      "type": "string",
+      "default": "#apply"
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./index.js"
+}

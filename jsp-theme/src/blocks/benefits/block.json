@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "jsp/benefits",
+	"title": "Benefits (Yourbenefits)",
+	"category": "jsp-theme",
+	"icon": "layout",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": false
+	},
+	"attributes": {
+		"f1": {
+			"type": "string",
+			"default": "Your<br>benefits"
+		},
+		"r1": {
+			"type": "array",
+			"default": [
+				{
+					"k1": "A programme built around your goals, schedule and experience"
+				},
+				{
+					"k1": "Nutrition and macros that fit real life"
+				},
+				{
+					"k1": "Check-ins that keep you accountable"
+				},
+				{
+					"k1": "Form reviews so every rep counts"
+				},
+				{
+					"k1": "Direct access to your coach"
+				},
+				{
+					"k1": "Habits that last long after the plan ends"
+				}
+			]
+		},
+		"f2": {
+			"type": "string",
+			"default": "Train anywhere · Coached online"
+		}
+	},
+	"render": "file:./render.php",
+	"editorScript": "file:./index.js"
+}

@@ -9,4 +9,4 @@
 
  */
 ?>
-<?php echo jsp_section_lift(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo jsp_block( 'lift' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>

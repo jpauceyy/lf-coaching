@@ -220,7 +220,8 @@ function jsp_section_final(): string {
 /** Header (logo, nav, CTA). */
 function jsp_section_header(): string {
 	$brand = jsp_group(
-		jsp_html( '<a class="lf-logo-link" href="' . jsp_home() . '" aria-label="LF Coaching, home">' . jsp_logo_svg() . '</a>' )
+		"<!-- wp:jsp/brand {\"variant\":\"logo\"} /-->
+"
 		. jsp_group(
 			jsp_p( '<a href="' . jsp_home() . '">Luke Fenners</a>', 'lf-brand-name' ) . jsp_p( 'Online coaching', 'lf-brand-sub' ),
 			array( 'class' => 'lf-brand-text' )
@@ -265,7 +266,8 @@ function jsp_section_footer(): string {
 		return jsp_list( $items );
 	};
 	$brand = jsp_group(
-		jsp_html( '<a class="lf-brand" href="' . jsp_home() . '">' . jsp_logo_svg() . '<span class="lf-brand-text"><span class="lf-brand-name">Luke Fenners</span><span class="lf-brand-sub" style="display:block">LF Coaching</span></span></a>' )
+		"<!-- wp:jsp/brand {\"variant\":\"footer\"} /-->
+"
 		. jsp_p( 'Online coaching for weight loss, muscle gain and peak performance.', 'lf-ft-about' )
 	);
 	$cols = $brand
@@ -281,8 +283,11 @@ function jsp_section_footer(): string {
 	return $footer;
 }
 
-/** The whole home page, in order. */
+/** The whole home page, in order: one editable section block each (see inc/blocks.php). */
 function jsp_home_content(): string {
-	return jsp_section_hero() . jsp_section_lift() . jsp_section_mission() . jsp_section_packages() . jsp_section_benefits()
-		. jsp_section_method() . jsp_section_process() . jsp_section_results() . jsp_section_about() . jsp_section_apply() . jsp_section_final();
+	$out = '';
+	foreach ( array( 'hero', 'lift', 'mission', 'packages', 'benefits', 'method', 'process', 'results', 'about', 'apply', 'final' ) as $name ) {
+		$out .= jsp_block( $name );
+	}
+	return $out;
 }

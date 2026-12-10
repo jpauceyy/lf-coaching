@@ -1,0 +1,29 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "jsp/lift",
+	"title": "Lift (No fads.No gimmicks.)",
+	"category": "jsp-theme",
+	"icon": "layout",
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"customClassName": false
+	},
+	"attributes": {
+		"f1": {
+			"type": "string",
+			"default": "Finally"
+		},
+		"f2": {
+			"type": "string",
+			"default": "No fads.<br>No gimmicks."
+		},
+		"f3": {
+			"type": "string",
+			"default": "Just science, hard work and consistency, coached properly."
+		}
+	},
+	"render": "file:./render.php",
+	"editorScript": "file:./index.js"
+}

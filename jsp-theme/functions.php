@@ -21,5 +21,7 @@ if ( version_compare( $GLOBALS['wp_version'] ?? '0', '6.7', '<' ) ) {
 
 require_once __DIR__ . '/inc/markup.php';
 require_once __DIR__ . '/inc/sections.php';
+require_once __DIR__ . '/inc/blocks.php';
 require_once __DIR__ . '/inc/setup.php';
 require_once __DIR__ . '/inc/forms.php';
+require_once __DIR__ . '/inc/admin.php';

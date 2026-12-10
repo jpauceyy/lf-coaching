@@ -1,0 +1,201 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "jsp/packages",
+  "title": "Packages (Coachingpackages)",
+  "category": "jsp-theme",
+  "icon": "layout",
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "customClassName": false
+  },
+  "attributes": {
+    "f1": {
+      "type": "string",
+      "default": "Coaching<br>packages"
+    },
+    "f2": {
+      "type": "string",
+      "default": "Choose the level of support you need to reach your goals. Every package is fully online, built around you and billed monthly."
+    },
+    "f3": {
+      "type": "string",
+      "default": "What do you need most?"
+    },
+    "r1": {
+      "type": "array",
+      "default": [
+        {
+          "k1": "A plan to follow",
+          "k2": "#pick-1"
+        },
+        {
+          "k1": "Training + nutrition",
+          "k2": "#pick-2"
+        },
+        {
+          "k1": "Direct access",
+          "k2": "#pick-3"
+        },
+        {
+          "k1": "Daily accountability",
+          "k2": "#pick-4"
+        }
+      ]
+    },
+    "f4": {
+      "type": "string",
+      "default": "Starter"
+    },
+    "f5": {
+      "type": "string",
+      "default": "<strong>£49</strong> / month"
+    },
+    "f6": {
+      "type": "string",
+      "default": "Perfect for self-starters needing direction."
+    },
+    "r2": {
+      "type": "array",
+      "default": [
+        {
+          "k1": "Custom workout plan"
+        },
+        {
+          "k1": "Monthly check-in"
+        },
+        {
+          "k1": "Form review"
+        }
+      ]
+    },
+    "f7": {
+      "type": "string",
+      "default": "Choose Starter"
+    },
+    "f8": {
+      "type": "string",
+      "default": "#apply"
+    },
+    "f9": {
+      "type": "string",
+      "default": "Pro"
+    },
+    "f10": {
+      "type": "string",
+      "default": "<strong>£99</strong> / month"
+    },
+    "f11": {
+      "type": "string",
+      "default": "Comprehensive plan for serious results."
+    },
+    "r3": {
+      "type": "array",
+      "default": [
+        {
+          "k1": "Workout + nutrition plan"
+        },
+        {
+          "k1": "Weekly check-ins"
+        },
+        {
+          "k1": "Macro adjustments"
+        },
+        {
+          "k1": "Priority email support"
+        }
+      ]
+    },
+    "f12": {
+      "type": "string",
+      "default": "Choose Pro"
+    },
+    "f13": {
+      "type": "string",
+      "default": "#apply"
+    },
+    "f14": {
+      "type": "string",
+      "default": "Elite"
+    },
+    "f15": {
+      "type": "string",
+      "default": "<strong>£149</strong> / month"
+    },
+    "f16": {
+      "type": "string",
+      "default": "High-level coaching and accountability."
+    },
+    "f17": {
+      "type": "string",
+      "default": "Everything in Pro"
+    },
+    "r4": {
+      "type": "array",
+      "default": [
+        {
+          "k1": "24/7 WhatsApp support"
+        },
+        {
+          "k1": "Video call check-ins"
+        },
+        {
+          "k1": "Supplement protocol"
+        }
+      ]
+    },
+    "f18": {
+      "type": "string",
+      "default": "Choose Elite"
+    },
+    "f19": {
+      "type": "string",
+      "default": "#apply"
+    },
+    "f20": {
+      "type": "string",
+      "default": "Elite Plus"
+    },
+    "f21": {
+      "type": "string",
+      "default": "<strong>£199</strong> / month"
+    },
+    "f22": {
+      "type": "string",
+      "default": "The ultimate 1-on-1 coaching experience."
+    },
+    "f23": {
+      "type": "string",
+      "default": "Everything in Elite"
+    },
+    "r5": {
+      "type": "array",
+      "default": [
+        {
+          "k1": "Daily accountability"
+        },
+        {
+          "k1": "Custom meal prep guide"
+        },
+        {
+          "k1": "Mindset coaching"
+        }
+      ]
+    },
+    "f24": {
+      "type": "string",
+      "default": "Choose Elite Plus"
+    },
+    "f25": {
+      "type": "string",
+      "default": "#apply"
+    },
+    "f26": {
+      "type": "string",
+      "default": "Click, tap or swipe to bring a package forward and compare all four."
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./index.js"
+}

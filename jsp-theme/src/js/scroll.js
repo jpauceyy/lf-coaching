@@ -49,11 +49,16 @@ export function initPageChrome() {
 	const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 	$$('.lf-rv').forEach((el) => io.observe(el));
 
-	/* marquee: duplicate the list so the -50% loop is seamless */
+	/* marquee: fill the first half to at least a screen wide, then duplicate it so the -50% loop is seamless */
 	$$('.lf-marq-list').forEach((ul) => {
 		if (ul.classList.contains('is-loop')) return;
-		[...ul.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); ul.append(c); });
-		/* make sure each half is at least a screen wide */
+		const base = [...ul.children];
+		if (!base.length) return;
+		const need = Math.max(ul.parentElement.getBoundingClientRect().width, innerWidth, screen.width || 0);
+		const copy = (li) => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); ul.append(c); };
+		let guard = 0;
+		while (ul.getBoundingClientRect().width < need && guard++ < 20) base.forEach(copy);
+		[...ul.children].forEach(copy);
 		ul.classList.add('is-loop');
 	});
 }

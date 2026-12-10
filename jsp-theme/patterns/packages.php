@@ -9,4 +9,4 @@
 
  */
 ?>
-<?php echo jsp_section_packages(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+<?php echo jsp_block( 'packages' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>

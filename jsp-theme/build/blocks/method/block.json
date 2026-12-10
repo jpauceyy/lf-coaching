@@ -1,0 +1,90 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "jsp/method",
+  "title": "Method (Science.Hard work.Consistency.)",
+  "category": "jsp-theme",
+  "icon": "layout",
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "customClassName": false
+  },
+  "attributes": {
+    "f1": {
+      "type": "string",
+      "default": "Science.<br>Hard work.<br><em>Consistency.</em>"
+    },
+    "f2": {
+      "type": "string",
+      "default": "With over a decade in the fitness industry, I've seen every fad diet and gimmick. I don't just give you a plan. I teach you how to train, how to eat and how to keep your results for life."
+    },
+    "f3": {
+      "type": "string",
+      "default": "Apply for coaching"
+    },
+    "f4": {
+      "type": "string",
+      "default": "#apply"
+    },
+    "f5": {
+      "type": "string",
+      "default": "01 · Train"
+    },
+    "f6": {
+      "type": "string",
+      "default": "How to train"
+    },
+    "r1": {
+      "type": "array",
+      "default": [
+        {
+          "k1": "Custom programming built around your goals, schedule and experience, with form review so every rep counts."
+        },
+        {
+          "k1": "Every session sets out exactly what to do and why, so you train with confidence instead of guessing. As you get stronger, the plan moves with you, wherever you train."
+        }
+      ]
+    },
+    "f7": {
+      "type": "string",
+      "default": "02 · Eat"
+    },
+    "f8": {
+      "type": "string",
+      "default": "How to eat"
+    },
+    "r2": {
+      "type": "array",
+      "default": [
+        {
+          "k1": "Nutrition plans and macro adjustments from Pro upwards, built around real life, not a fad diet."
+        },
+        {
+          "k1": "Your targets are adjusted as your progress changes, so you learn how to eat for your goals in a way you can actually keep up. Elite Plus adds a custom meal prep guide."
+        }
+      ]
+    },
+    "f9": {
+      "type": "string",
+      "default": "03 · Maintain"
+    },
+    "f10": {
+      "type": "string",
+      "default": "How to keep it"
+    },
+    "r3": {
+      "type": "array",
+      "default": [
+        {
+          "k1": "Check-ins and accountability that turn the plan into habits that last long after it ends."
+        },
+        {
+          "k1": "From monthly check-ins on Starter to daily accountability on Elite Plus, the support is there to keep you consistent, and to teach you how to keep your results for life."
+        }
+      ]
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./index.js"
+}

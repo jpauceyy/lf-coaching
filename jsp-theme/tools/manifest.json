@@ -1,0 +1,15 @@
+{
+  "home": [
+    "jsp/hero",
+    "jsp/lift",
+    "jsp/mission",
+    "jsp/packages",
+    "jsp/benefits",
+    "jsp/method",
+    "jsp/process",
+    "jsp/results",
+    "jsp/about",
+    "jsp/apply",
+    "jsp/final"
+  ]
+}

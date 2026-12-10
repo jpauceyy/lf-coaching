@@ -24,4 +24,5 @@ require_once __DIR__ . '/inc/sections.php';
 require_once __DIR__ . '/inc/blocks.php';
 require_once __DIR__ . '/inc/setup.php';
 require_once __DIR__ . '/inc/forms.php';
+require_once __DIR__ . '/inc/checkout.php';
 require_once __DIR__ . '/inc/admin.php';

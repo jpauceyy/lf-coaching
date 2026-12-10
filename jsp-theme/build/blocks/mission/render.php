@@ -3,4 +3,4 @@
 $a = $attributes;
 $static = array();
 ?>
-<section <?php echo get_block_wrapper_attributes( array( 'class' => 'wp-block-group alignfull lf-mis is-layout-flow wp-block-group-is-layout-flow' ) ); ?>><h2 class="wp-block-heading lf-sr"><?php echo jsp_kses( $a['f1'] ); ?></h2><div class="wp-block-group lf-mis-rows is-layout-flow wp-block-group-is-layout-flow"><?php foreach ( $a['r1'] as $it ) : ?><p class="lf-mr"><?php echo jsp_kses( $it['k1'] ); ?></p><?php endforeach; ?></div><p class="lf-mis-note lf-rv"><?php echo jsp_kses( $a['f2'] ); ?></p></section>
+<section <?php echo get_block_wrapper_attributes( array( 'class' => 'wp-block-group alignfull lf-mis is-layout-flow wp-block-group-is-layout-flow' ) ); ?>><h2 class="wp-block-heading lf-sr"><?php echo jsp_kses( $a['f1'] ); ?></h2><div class="wp-block-group lf-mis-rows is-layout-flow wp-block-group-is-layout-flow"><?php foreach ( $a['r1'] as $it ) : ?><p class="lf-mr wp-block-paragraph"><?php echo jsp_kses( $it['k1'] ); ?></p><?php endforeach; ?></div><p class="lf-mis-note lf-rv wp-block-paragraph"><?php echo jsp_kses( $a['f2'] ); ?></p></section>

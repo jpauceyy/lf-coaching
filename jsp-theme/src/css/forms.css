@@ -163,3 +163,9 @@
 .lf-nf .lf-step-err { color: #ff8a80; font-size: 13px; margin-top: 8px; }
 .lf-nf .nf-field-container.lf-bad input[type="text"], .lf-nf .nf-field-container.lf-bad input[type="email"], .lf-nf .nf-field-container.lf-bad select, .lf-nf .nf-field-container.lf-bad textarea { border-bottom-color: #ff8a80; }
 .lf-nf .nf-field-container.lf-bad.lf-goals ul, .lf-nf .nf-field-container.lf-bad.lf-packages ul { outline: 1px solid #ff8a80; outline-offset: 4px; }
+
+/* Payment confirmation page (shown after Stripe redirects back) */
+.lf-thanks { min-height: 80svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 140px var(--lf-pad) 100px; }
+.lf-thanks .lf-lab { color: var(--color-red); }
+.lf-thanks h1 { font-size: clamp(72px, 12vw, 200px); margin: 18px 0 22px; }
+.lf-thanks .lf-lead { max-width: 560px; color: var(--color-mute); margin: 0 auto 28px; }

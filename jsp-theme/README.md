@@ -81,6 +81,17 @@ templates/ parts/  block templates and header/footer
 
 **Changing page content in code:** edit `inc/sections.php`. The helper functions in `inc/markup.php` emit canonical block markup so the editor never reports "invalid content". Existing pages keep their saved content; re-insert the pattern to pick up code changes.
 
+## Package checkout (Stripe)
+
+Each package's "Choose …" button can go straight to a Stripe-hosted subscription checkout, so no card details touch the site.
+
+1. In Stripe (start in **test mode**), create a product with a **monthly recurring price** for each package, then a **Payment Link** for each.
+2. In each Payment Link's settings, set the after-payment confirmation page to the site's **Payment received** page (`/thank-you/`, created with the theme; the exact URL is shown on the Checkout settings page).
+3. In WordPress go to **Applications ▸ Checkout** and paste the links, one per line: `Starter | https://buy.stripe.com/…` (names must match the package headings). Only `stripe.com` https links are accepted.
+4. Test with Stripe's test card, then repeat steps 1–3 in live mode with the live links.
+
+A package with no link sends visitors to the application form, so there is never a dead button. A link pasted straight into a button's link control in the editor overrides this setting. Logic lives in `inc/checkout.php`.
+
 ## Fonts & assets
 
 Anton, Archivo (variable, width axis), Inter Tight and JetBrains Mono are self-hosted in `assets/fonts` and registered through `theme.json` (no Google Fonts requests). Photos/video come from the design pack: `assets/img/coach.webp`, `hero-poster.webp`, `assets/video/hero.mp4`.

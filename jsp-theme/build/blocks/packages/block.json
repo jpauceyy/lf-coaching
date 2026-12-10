@@ -76,7 +76,7 @@
     },
     "f8": {
       "type": "string",
-      "default": "#apply"
+      "default": "#checkout-starter"
     },
     "f9": {
       "type": "string",
@@ -113,7 +113,7 @@
     },
     "f13": {
       "type": "string",
-      "default": "#apply"
+      "default": "#checkout-pro"
     },
     "f14": {
       "type": "string",
@@ -151,7 +151,7 @@
     },
     "f19": {
       "type": "string",
-      "default": "#apply"
+      "default": "#checkout-elite"
     },
     "f20": {
       "type": "string",
@@ -189,7 +189,7 @@
     },
     "f25": {
       "type": "string",
-      "default": "#apply"
+      "default": "#checkout-elite-plus"
     },
     "f26": {
       "type": "string",

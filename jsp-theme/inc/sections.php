@@ -63,7 +63,8 @@ function jsp_section_mission(): string {
 }
 
 /** One package card. $ex picks the pictogram: curl | squat | swing | run | pullup | pushup | rope */
-function jsp_package( string $id, string $tone, string $ex, string $name, string $price, string $tagline, array $features, string $url = '#apply' ): string {
+function jsp_package( string $id, string $tone, string $ex, string $name, string $price, string $tagline, array $features, string $url = '' ): string {
+	$url   = '' !== $url ? $url : '#checkout-' . sanitize_title( $name ); // resolved to the package's Stripe link by jsp_url()
 	$inner = jsp_heading( 3, $name )
 		. jsp_p( '<strong>' . $price . '</strong> / month', 'lf-pr' )
 		. jsp_p( $tagline, 'lf-tg' )

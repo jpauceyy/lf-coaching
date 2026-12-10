@@ -27,7 +27,7 @@ function jsp_kses( $html ): string {
 
 /** Link URL: "#anchor" becomes home/#anchor when not on the front page. */
 function jsp_url( $url ): string {
-	$url = (string) $url;
+	$url = str_replace( 'HOME_URL/', home_url( '/' ), (string) $url );
 	if ( '' !== $url && '#' === $url[0] && ! is_front_page() ) {
 		$url = home_url( '/' ) . $url;
 	}

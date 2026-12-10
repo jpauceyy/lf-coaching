@@ -257,7 +257,7 @@ function jsp_section_header(): string {
 }
 
 /** Footer. */
-function jsp_section_footer(): string {
+function jsp_section_footer( string $tag = 'div' ): string {
 	$link_list = static function ( array $links ): string {
 		$items = array();
 		foreach ( $links as $l ) {
@@ -279,14 +279,14 @@ function jsp_section_footer(): string {
 		. jsp_p( '<a href="https://jpsauce.co.uk" target="_blank" rel="noreferrer noopener">Built by <strong>JPStudio</strong></a>', 'lf-lab' ),
 		array( 'class' => 'lf-fb' )
 	);
-	$footer = jsp_group( jsp_group( $cols, array( 'class' => 'lf-ft' ) ) . $bottom, array( 'class' => 'lf-footer' ) );
+	$footer = jsp_group( jsp_group( $cols, array( 'class' => 'lf-ft' ) ) . $bottom, array( 'tag' => $tag, 'align' => 'full', 'class' => 'lf-footer' ) );
 	return $footer;
 }
 
 /** The whole home page, in order: one editable section block each (see inc/blocks.php). */
 function jsp_home_content(): string {
 	$out = '';
-	foreach ( array( 'hero', 'lift', 'mission', 'packages', 'benefits', 'method', 'process', 'results', 'about', 'apply', 'final' ) as $name ) {
+	foreach ( array( 'hero', 'lift', 'mission', 'packages', 'benefits', 'method', 'process', 'results', 'about', 'apply', 'final', 'footer' ) as $name ) {
 		$out .= jsp_block( $name );
 	}
 	return $out;

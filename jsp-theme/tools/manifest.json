@@ -10,6 +10,7 @@
     "jsp/results",
     "jsp/about",
     "jsp/apply",
-    "jsp/final"
+    "jsp/final",
+    "jsp/footer"
   ]
 }

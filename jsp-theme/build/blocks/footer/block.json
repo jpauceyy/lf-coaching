@@ -1,0 +1,90 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "jsp/footer",
+  "title": "Footer (section)",
+  "category": "jsp-theme",
+  "icon": "layout",
+  "supports": {
+    "html": false,
+    "anchor": true,
+    "customClassName": false
+  },
+  "attributes": {
+    "f1": {
+      "type": "string",
+      "default": "Luke Fenners"
+    },
+    "f2": {
+      "type": "string",
+      "default": "LF Coaching"
+    },
+    "f3": {
+      "type": "string",
+      "default": "HOME_URL/"
+    },
+    "f4": {
+      "type": "string",
+      "default": "Online coaching for weight loss, muscle gain and peak performance."
+    },
+    "f5": {
+      "type": "string",
+      "default": "Coaching"
+    },
+    "r1": {
+      "type": "array",
+      "default": [
+        {
+          "k1": "<a href=\"HOME_URL/#t-starter\">Starter</a>"
+        },
+        {
+          "k1": "<a href=\"HOME_URL/#t-pro\">Pro</a>"
+        },
+        {
+          "k1": "<a href=\"HOME_URL/#t-elite\">Elite</a>"
+        },
+        {
+          "k1": "<a href=\"HOME_URL/#t-plus\">Elite Plus</a>"
+        }
+      ]
+    },
+    "f6": {
+      "type": "string",
+      "default": "Explore"
+    },
+    "r2": {
+      "type": "array",
+      "default": [
+        {
+          "k1": "<a href=\"HOME_URL/#method\">Method</a>"
+        },
+        {
+          "k1": "<a href=\"HOME_URL/#results\">Results</a>"
+        },
+        {
+          "k1": "<a href=\"HOME_URL/#about\">About</a>"
+        },
+        {
+          "k1": "<a href=\"HOME_URL/#apply\">Apply</a>"
+        }
+      ]
+    },
+    "f7": {
+      "type": "string",
+      "default": "Follow"
+    },
+    "r3": {
+      "type": "array",
+      "default": [
+        {
+          "k1": "<a href=\"https://www.instagram.com/lukefenners\" target=\"_blank\" rel=\"noreferrer noopener\">Instagram</a>"
+        },
+        {
+          "k1": "<a href=\"https://www.instagram.com/lukefenners\" target=\"_blank\" rel=\"noreferrer noopener\">@lukefenners</a>"
+        }
+      ]
+    }
+  },
+  "render": "file:./render.php",
+  "editorScript": "file:./index.js"
+}

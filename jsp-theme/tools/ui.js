@@ -224,7 +224,7 @@ export function JspRepeaterPanel( { title, items, set } ) {
 }
 
 /** Static markup (SVG, video) with the theme URL filled in; no autoplay controls in the editor. */
-export const jspStatic = ( s ) => s.replace( /THEME_URI/g, ( window.jspTheme || '' ).replace( /[/]$/, '' ) ).replace( / controls(?==| |>)/, '' );
+export const jspStatic = ( s ) => s.replace( /THEME_URI/g, ( window.jspTheme || '' ).replace( /[/]$/, '' ) ).replace( /{YEAR}/g, String( new Date().getFullYear() ) ).replace( / controls(?==| |>)/, '' );
 
 /** Block icons shown in the List View (layers) and inserter: one per section, brand red. */
 const ICONS = {
@@ -238,6 +238,7 @@ const ICONS = {
 	results: 'M5 19V9h3v10H5zm5.5 0V5h3v14h-3zM16 19v-7h3v7h-3z',
 	about: 'M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z',
 	apply: 'M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.5H8V12zm0 3h8v1.5H8V15z',
+	footer: 'M4 4h16v10H4V4zm0 12h16v4H4v-4z',
 	final: 'M3 11v2h3l5 4V7L6 11H3zm12-2.5v7a3.5 3.5 0 000-7z',
 };
 export const jspIcon = ( name ) => ( { src: mk( ICONS[ name ] || ICONS.hero ), foreground: '#e3261c' } );

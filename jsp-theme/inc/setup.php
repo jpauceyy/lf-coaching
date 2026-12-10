@@ -138,3 +138,14 @@ function jsp_create_home_page(): void {
 	}
 }
 add_action( 'after_switch_theme', 'jsp_create_home_page' );
+
+/** Favicon: the LF logo mark (used on the site, wp-admin and the login screen unless a Site Icon is set in the Customizer). */
+function jsp_favicon(): void {
+	if ( function_exists( 'has_site_icon' ) && has_site_icon() ) {
+		return;
+	}
+	printf( '<link rel="icon" type="image/svg+xml" href="%s">' . "\n", esc_url( get_theme_file_uri( 'assets/img/favicon.svg' ) ) );
+}
+add_action( 'wp_head', 'jsp_favicon', 1 );
+add_action( 'admin_head', 'jsp_favicon', 1 );
+add_action( 'login_head', 'jsp_favicon', 1 );

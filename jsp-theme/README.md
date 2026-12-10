@@ -90,6 +90,8 @@ Each package's "Choose …" button can go straight to a Stripe-hosted subscripti
 3. In WordPress go to **Applications ▸ Checkout** and paste the links, one per line: `Starter | https://buy.stripe.com/…` (names must match the package headings). Only `stripe.com` https links are accepted.
 4. Test with Stripe's test card, then repeat steps 1–3 in live mode with the live links.
 
+**Making Stripe's page match the site:** the payment page is hosted by Stripe, so it can't use the theme's CSS, but Stripe's **Settings ▸ Branding** controls its look. Use the logo `assets/img/brand/stripe-logo.png` (512×512, red LF mark on near-black), brand/button colour `#e3261c`, background `#0a0a0b`, a sharp (square) button radius, and the "Inter" font if offered. Set the business name to "LF Coaching". Payment Links have no "cancelled" page; the back arrow returns the visitor to the package they came from.
+
 A package with no link sends visitors to the application form, so there is never a dead button. A link pasted straight into a button's link control in the editor overrides this setting. Logic lives in `inc/checkout.php`.
 
 ## Fonts & assets

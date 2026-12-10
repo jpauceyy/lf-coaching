@@ -7,6 +7,17 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Ninja Forms takes over when a form has been created for the site (tools/create-ninja-form.php sets jsp_ninja_form_id).
+$jsp_nf = (int) get_option( 'jsp_ninja_form_id' );
+if ( $jsp_nf && function_exists( 'Ninja_Forms' ) ) {
+	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) { // block editor preview: Ninja Forms renders with JavaScript
+		echo '<div class="lf-nf-note"><span class="lf-lab">' . esc_html__( 'Application form', 'jsp-theme' ) . '</span><p>' . esc_html__( 'The Ninja Forms application form shows here on the live page. Edit its fields under Ninja Forms in the admin menu.', 'jsp-theme' ) . '</p></div>';
+		return;
+	}
+	echo '<div class="lf-nf-wrap">' . do_shortcode( '[ninja_forms id="' . $jsp_nf . '"]' ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+	return;
+}
+
 $jsp_s        = jsp_form_settings();
 $jsp_goals    = jsp_lines( $jsp_s['goals'] );
 $jsp_packages = jsp_form_packages();

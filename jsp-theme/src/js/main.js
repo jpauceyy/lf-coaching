@@ -8,11 +8,12 @@ import { initBenefitsScene, initPillars, initProcess } from './scenes.js';
 import { initResults } from './results.js';
 import { initBmi, initApplication } from './apply.js';
 import { initSplash } from './splash.js';
+import { initNfSteps } from './nf-steps.js';
 
 /* one failing module must never take the rest of the page down */
 const safe = (fn) => { try { fn(); } catch (e) { console.error('[jsp-theme]', fn.name, e); } };
 
 const boot = () => {
-	[initLenis, initButtons, initPageChrome, initHero, initLift, initMission, initDeck, initBenefitsScene, initPillars, initProcess, initResults, initBmi, initApplication, initSplash].forEach(safe);
+	[initLenis, initButtons, initPageChrome, initHero, initLift, initMission, initDeck, initBenefitsScene, initPillars, initProcess, initResults, initBmi, initApplication, initNfSteps, initSplash].forEach(safe);
 };
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', boot) : boot();
